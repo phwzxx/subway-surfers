@@ -1,16 +1,16 @@
 {
-  "slug": "meu-jogo",
-  "title": "Nome do meu jogo",
-  "author": "Seu nome",
-  "authorClass": "Sua turma",
-  "discipline": "Matemática",
-  "grades": ["6º", "7º"],
-  "tags": ["palavra-chave", "outra-palavra"],
-  "description": "Uma frase curta que explica o que o jogo ensina.",
-  "instructions": "Como jogar, em uma ou duas frases.",
-  "duration": 5,
+  "slug": "lab-run",
+  "title": "Lab-Run",
+  "author": "Pedro Barboza",
+  "authorClass": "9B",
+  "discipline": "Educação Digital",
+  "grades": ["6º ano", "7º ano", "8º ano", "9º ano"],
+  "tags": ["ciências", "células", "organelas", "corrida", "laboratório"],
+  "description": "Corra pelas pistas de um laboratório de ciências, desvie de obstáculos e colete as organelas celulares corretas para alcançar 1.000 pontos.",
+  "instructions": "Use as setas do teclado (ou os botões na tela) para mudar de pista, pular caixas baixas e abaixar sob lasers altos. Pegue a organela que responde à missão de cada rodada.",
+  "duration": "2-4 min",
   "version": "1.0.0",
   "entry": "index.html",
   "cover": "cover.svg",
-  "createdAt": "2026-11-02"
+  "createdAt": "2026-11-27"
 }

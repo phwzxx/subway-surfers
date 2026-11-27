@@ -1,38 +1,42 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Capa de modelo de jogo">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#0b1120" />
-      <stop offset="1" stop-color="#1e3a8a" />
+    <linearGradient id="fundoLab" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f1722" />
+      <stop offset="100%" stop-color="#1b334b" />
     </linearGradient>
-    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-      <path d="M40 0H0V40" fill="none" stroke="#ffffff" stroke-opacity="0.07" />
-    </pattern>
+    <linearGradient id="pistaGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1e2d3d" />
+      <stop offset="100%" stop-color="#2c455e" />
+    </linearGradient>
   </defs>
 
-  <rect width="800" height="450" fill="url(#bg)" />
-  <rect width="800" height="450" fill="url(#grid)" />
-  <circle cx="690" cy="60" r="150" fill="#3b82f6" opacity="0.2" />
+  
+  <rect width="1280" height="720" fill="url(#fundoLab)" />
 
-  <g font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif">
-    <text x="56" y="72" fill="#93c5fd" font-size="15" font-weight="800" letter-spacing="4">JOGOS VR</text>
+  
+  <circle cx="190" cy="180" r="110" fill="#22b8cf" opacity="0.14" />
+  <circle cx="190" cy="180" r="45" fill="#38bdf8" opacity="0.22" />
+  <circle cx="1090" cy="540" r="140" fill="#37b24d" opacity="0.14" />
+  <ellipse cx="1090" cy="540" rx="75" ry="38" fill="#37b24d" opacity="0.22" />
 
-    <g transform="translate(520 130)">
-      <circle cx="90" cy="90" r="86" fill="none" stroke="#334155" stroke-width="14" />
-      <circle cx="90" cy="90" r="56" fill="none" stroke="#f59e0b" stroke-width="14" />
-      <circle cx="90" cy="90" r="26" fill="#3b82f6" />
-      <circle cx="90" cy="90" r="8" fill="#ffffff" />
-    </g>
+  
+  <polygon points="440,260 840,260 1040,720 240,720" fill="url(#pistaGrad)" stroke="#38bdf8" stroke-width="4" />
+  <line x1="573" y1="260" x2="506" y2="720" stroke="#7dd3fc" stroke-width="4" stroke-dasharray="22,18" />
+  <line x1="707" y1="260" x2="774" y2="720" stroke="#7dd3fc" stroke-width="4" stroke-dasharray="22,18" />
 
-    <text x="56" y="280" fill="#ffffff" font-size="54" font-weight="900" letter-spacing="-1.5">Seu jogo aqui</text>
-    <text x="58" y="320" fill="#bfdbfe" font-size="19" font-weight="600">Copie esta pasta, troque o conteúdo e entregue.</text>
+  
+  <rect x="385" y="420" width="150" height="46" rx="10" fill="#d9480f" stroke="#fff3bf" stroke-width="3" />
+  <text x="460" y="449" font-family="system-ui, sans-serif" font-size="20" font-weight="bold" fill="#ffffff" text-anchor="middle">OBSTÁCULO</text>
 
-    <g transform="translate(58 352)">
-      <rect width="128" height="34" rx="17" fill="#ffffff" fill-opacity="0.1" stroke="#ffffff" stroke-opacity="0.2" />
-      <text x="64" y="22" fill="#e2e8f0" font-size="12" font-weight="700" text-anchor="middle">pasta-modelo</text>
-    </g>
-    <g transform="translate(198 352)">
-      <rect width="150" height="34" rx="17" fill="#ffffff" fill-opacity="0.1" stroke="#ffffff" stroke-opacity="0.2" />
-      <text x="75" y="22" fill="#e2e8f0" font-size="12" font-weight="700" text-anchor="middle">HTML + CSS + JS</text>
-    </g>
-  </g>
+  <rect x="745" y="420" width="150" height="46" rx="10" fill="#0b7285" stroke="#ffffff" stroke-width="3" />
+  <text x="820" y="449" font-family="system-ui, sans-serif" font-size="20" font-weight="bold" fill="#ffffff" text-anchor="middle">MITOCÔNDRIA</text>
+
+  
+  <circle cx="640" cy="585" r="46" fill="#192433" stroke="#38bdf8" stroke-width="6" />
+  <circle cx="640" cy="585" r="24" fill="#38bdf8" />
+
+  
+  <rect x="330" y="55" width="620" height="165" rx="20" fill="#162436" stroke="#38bdf8" stroke-width="4" />
+  <text x="640" y="135" font-family="system-ui, sans-serif" font-size="76" font-weight="900" fill="#38bdf8" text-anchor="middle">LAB-RUN</text>
+  <text x="640" y="185" font-family="system-ui, sans-serif" font-size="26" font-weight="600" fill="#e2e8f0" text-anchor="middle">Corrida Celular • Ciências &amp; Educação Digital</text>
 </svg>

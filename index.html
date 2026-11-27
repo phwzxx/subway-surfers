@@ -1,48 +1,95 @@
-<!doctype html>
-<html lang="pt-BR" data-theme="light">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="light dark" />
-    <title>Modelo de Jogo — Jogos VR</title>
-    <link rel="stylesheet" href="style.css" />
-  </head>
-  <body>
-    <div class="app">
-      <header class="top">
-        <div>
-          <span class="kicker">Modelo</span>
-          <h1 id="title">Clique no Alvo</h1>
-          <p class="subtitle">Troque este jogo pelo seu. O contrato já está pronto.</p>
-        </div>
-        <button id="restart" class="btn" type="button">Reiniciar</button>
-      </header>
-
-      <main>
-        <div class="hud">
-          <span class="pill">Alvos: <strong id="score">0</strong>/<span id="total">10</span></span>
-          <span class="pill">Tempo: <strong id="timer">0,0s</strong></span>
-        </div>
-
-        <div id="board" class="board" aria-label="Área do jogo">
-          <p id="start-hint" class="start-hint">Clique no alvo para começar</p>
-        </div>
-      </main>
-
-      <footer class="bottom">
-        <p>Este é o arquivo <code>game.js</code>. Leia os comentários e adapte.</p>
-      </footer>
-    </div>
-
-    <div id="result" class="overlay" hidden>
-      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="result-title">
-        <div class="modal-icon" aria-hidden="true">🎯</div>
-        <h2 id="result-title">Muito bem!</h2>
-        <p id="result-text">Você concluiu o jogo.</p>
-        <button id="play-again" class="btn btn-primary full" type="button">Jogar de novo</button>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab-Run — Corrida Celular</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container-jogo">
+    <!-- Cabeçalho com placar, rodada e vidas -->
+    <header class="cabecalho">
+      <div class="titulo-area">
+        <h1>Lab-Run</h1>
+        <button id="btn-tema" class="btn-secundario" type="button" aria-label="Alternar tema claro ou escuro">
+          Tema
+        </button>
       </div>
-    </div>
+      <div class="status-barra" aria-live="polite">
+        <span class="badge">Rodada: <strong id="texto-rodada">1/5</strong></span>
+        <span class="badge">Pontos: <strong id="texto-pontos">0</strong>/1000</span>
+        <span class="badge">Vidas: <strong id="texto-vidas">❤️❤️❤️</strong></span>
+      </div>
+    </header>
 
-    <script src="game.js"></script>
-  </body>
+    <!-- Painel com a missão / pergunta sobre células -->
+    <section class="painel-missao" aria-live="polite">
+      <span class="etiqueta-missao">MISSÃO DO LABORATÓRIO:</span>
+      <p id="texto-pergunta">Prepare-se para correr pelo laboratório!</p>
+    </section>
+
+    <!-- Área principal da corrida -->
+    <section class="area-pista" id="area-pista" aria-label="Pista do laboratório com 3 faixas">
+      <div class="faixa" data-faixa="0"></div>
+      <div class="faixa" data-faixa="1"></div>
+      <div class="faixa" data-faixa="2"></div>
+
+      <!-- Camada onde os obstáculos e organelas vão descer -->
+      <div id="camada-itens" class="camada-itens"></div>
+
+      <!-- Personagem cientista -->
+      <div id="jogador" class="jogador faixa-1" aria-label="Corredor do laboratório">
+        <div class="corpo-jogador" id="corpo-jogador">🧪</div>
+        <span class="estado-jogador" id="estado-jogador">CORRENDO</span>
+      </div>
+
+      <!-- Tela inicial sobreposta -->
+      <div id="tela-inicio" class="sobreposicao">
+        <h2>Bem-vindo ao Lab-Run!</h2>
+        <p>Desvie dos obstáculos e pegue a parte da célula que responde à missão.</p>
+        <ul class="lista-regras">
+          <li><strong>Esquerda / Direita:</strong> muda de pista</li>
+          <li><strong>Pular:</strong> passa por cima de barreiras baixas</li>
+          <li><strong>Abaixar:</strong> passa por baixo de lasers altos</li>
+        </ul>
+        <button id="btn-iniciar" class="btn-principal" type="button">Começar Corrida</button>
+      </div>
+
+      <!-- Tela de explicação curta entre rodadas -->
+      <div id="tela-feedback" class="sobreposicao oculto" role="dialog" aria-live="assertive">
+        <h3 id="titulo-feedback">Acertou!</h3>
+        <p id="mensagem-feedback">Explicação do resultado.</p>
+        <button id="btn-proximo" class="btn-principal" type="button">Continuar</button>
+      </div>
+
+      <!-- Tela final de vitória ou derrota -->
+      <div id="tela-fim" class="sobreposicao oculto" role="dialog" aria-live="assertive">
+        <h2 id="titulo-fim">Fim de Jogo!</h2>
+        <p id="resumo-fim">Você fez 0 pontos.</p>
+        <button id="btn-reiniciar" class="btn-principal" type="button">Jogar Novamente</button>
+      </div>
+    </section>
+
+    <!-- Controles grandes para celular e computador -->
+    <footer class="controles" aria-label="Controles do jogador">
+      <button id="btn-esquerda" class="btn-controle" type="button" aria-label="Ir para a esquerda">
+        ⬅️ Esquerda
+      </button>
+      <div class="controles-verticais">
+        <button id="btn-pular" class="btn-controle" type="button" aria-label="Pular obstáculo baixo">
+          ⬆️ Pular
+        </button>
+        <button id="btn-abaixar" class="btn-controle" type="button" aria-label="Abaixar sob laser alto">
+          ⬇️ Abaixar
+        </button>
+      </div>
+      <button id="btn-direita" class="btn-controle" type="button" aria-label="Ir para a direita">
+        Direita ➡️
+      </button>
+    </footer>
+  </main>
+
+  <script src="game.js"></script>
+</body>
 </html>
